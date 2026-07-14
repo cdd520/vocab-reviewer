@@ -124,17 +124,25 @@ function readSyncGist(gistId) {
     } catch (e) {
       return null;
     }
+  }).catch(function(err) {
+    throw err;
+  }).finally(function() {
+    _syncing = false;
   });
 }
 
 // ---- 同步逻辑 ----
+
+var _syncing = false; // 防止递归
 
 function syncAll() {
   if (!isCloudEnabled()) {
     return Promise.reject(new Error('云同步未启用'));
   }
 
-  showToast('正在同步...', 'info');
+  // 防止递归：syncAll 内部调 saveData 会触发 autoSync 再次调 syncAll
+  if (_syncing) return Promise.resolve(null);
+  _syncing = true;
 
   return ghGetUser().then(function() {
     return getSyncGist();
@@ -297,13 +305,18 @@ function saveCloudToken() {
     renderCloudPanel();
     // 验证成功后自动同步
     return syncAll();
- }).then(function(r) {
+  }).then(function(r) {
     if (r) showToast('同步完成！' + r.items + ' 条词条', 'success');
     renderCloudStatus();
     renderCloudPanel();
   }).catch(function(err) {
-    showToast('验证失败：' + err.message, 'warn');
-    clearCloudConfig();
+    // 区分验证失败和同步失败
+    if (!cloudUser) {
+      showToast('验证失败：' + err.message, 'warn');
+      clearCloudConfig();
+    } else {
+      showToast('同步失败：' + err.message, 'warn');
+    }
     renderCloudStatus();
     renderCloudPanel();
   });
