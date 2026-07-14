@@ -297,10 +297,10 @@ function saveCloudToken() {
     renderCloudPanel();
     // 验证成功后自动同步
     return syncAll();
-  }).then(function(r) {
+ }).then(function(r) {
     if (r) showToast('同步完成！' + r.items + ' 条词条', 'success');
-    renderAll();
     renderCloudStatus();
+    renderCloudPanel();
   }).catch(function(err) {
     showToast('验证失败：' + err.message, 'warn');
     clearCloudConfig();
@@ -316,7 +316,6 @@ function doSyncAll() {
   }
   syncAll().then(function(r) {
     showToast('同步完成！' + r.items + ' 条词条', 'success');
-    renderAll();
     renderCloudStatus();
     renderCloudPanel();
   }).catch(function(err) {
