@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1a1d3a"/>
+      <stop offset="100%" stop-color="#2d1b69"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6c8cff"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <!-- Book shape -->
+  <path d="M160 128 L160 352 Q160 352 256 336 Q352 320 352 320 L352 96 Q352 96 256 112 Q160 128 160 128Z" fill="url(#accent)" opacity="0.9"/>
+  <path d="M160 128 Q160 128 256 112 Q352 96 352 96" stroke="#fff" stroke-width="3" fill="none" opacity="0.5"/>
+  <path d="M160 128 L160 352 Q160 352 256 336" stroke="#fff" stroke-width="3" fill="none" opacity="0.5"/>
+  <!-- Memory curve -->
+  <path d="M180 280 Q220 200 260 220 Q300 240 340 160" stroke="#ff7eb3" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="180" cy="280" r="5" fill="#ff7eb3"/>
+  <circle cx="260" cy="220" r="5" fill="#ff7eb3"/>
+  <circle cx="340" cy="160" r="5" fill="#ff7eb3"/>
+  <!-- Sparkle -->
+  <circle cx="380" cy="140" r="12" fill="#ffb86c" opacity="0.8"/>
+  <circle cx="380" cy="140" r="20" fill="none" stroke="#ffb86c" stroke-width="1.5" opacity="0.4"/>
+</svg>
